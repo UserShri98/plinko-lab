@@ -1,7 +1,13 @@
 import { useState, useEffect, useRef } from "react";
 
+const BASE_URL = import.meta.env.VITE_API_BASE_URL;
+
+if (!BASE_URL) {
+  throw new Error("VITE_API_BASE_URL is not defined");
+}
+
 async function commitRound() {
-  const response = await fetch('http://localhost:8000/api/rounds/commit', {
+  const response = await fetch(`${BASE_URL}/rounds/commit`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' }
   });
@@ -9,7 +15,7 @@ async function commitRound() {
 }
 
 async function startRound(roundId, data) {
-  const response = await fetch(`http://localhost:8000/api/rounds/${roundId}/start`, {
+  const response = await fetch(`${BASE_URL}/rounds/${roundId}/start`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(data)
@@ -18,22 +24,22 @@ async function startRound(roundId, data) {
 }
 
 async function revealRound(roundId) {
-  const response = await fetch(`http://localhost:8000/api/rounds/${roundId}/reveal`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' }
+  const response = await fetch(`${BASE_URL}/rounds/${roundId}/reveal`, {
+    method: 'POST'
   });
   return response.json();
 }
 
 async function getRounds(limit) {
-  const response = await fetch(`http://localhost:8000/api/rounds?limit=${limit}`);
+  const response = await fetch(`${BASE_URL}/rounds?limit=${limit}`);
   return response.json();
 }
 
 async function getRound(id) {
-  const response = await fetch(`http://localhost:8000/api/rounds/${id}`);
+  const response = await fetch(`${BASE_URL}/rounds/${id}`);
   return response.json();
 }
+
 
 function Confetti({ show }) {
   if (!show) return null;
