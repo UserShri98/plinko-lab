@@ -1,0 +1,19 @@
+body {
+  font-family: sans-serif;
+  text-align: center;
+}
+
+.controls input,
+.controls button {
+  margin: 6px;
+}
+
+.confetti {
+  font-size: 2rem;
+  animation: pop 1s ease-out;
+}
+
+@keyframes pop {
+  from { transform: scale(0); }
+  to { transform: scale(1); }
+}
