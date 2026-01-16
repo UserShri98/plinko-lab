@@ -1,5 +1,11 @@
 import { useState, useEffect, useRef } from "react";
 
+const BASE_URL = import.meta.env.VITE_API_BASE_URL;
+
+if (!BASE_URL) {
+  throw new Error("VITE_API_BASE_URL is not defined");
+}
+
 function PlinkoCanvas({ path = [], pegMap = null, reducedMotion }) {
   const ref = useRef();
 
@@ -248,7 +254,7 @@ function PlinkoCanvas({ path = [], pegMap = null, reducedMotion }) {
 }
 
 async function verifyRound(data) {
-  const response = await fetch('http://localhost:8000/api/verify', {
+  const response = await fetch(`${BASE_URL}/verify`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(data)
@@ -257,9 +263,10 @@ async function verifyRound(data) {
 }
 
 async function getRound(id) {
-  const response = await fetch(`http://localhost:8000/api/rounds/${id}`);
+  const response = await fetch(`${BASE_URL}/rounds/${id}`);
   return response.json();
 }
+
 
 export default function Verify() {
   const [form, setForm] = useState({});
